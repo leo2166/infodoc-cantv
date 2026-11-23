@@ -370,3 +370,11 @@ CAPA 6: Procesador Local (Fallback final)
   - Posicionado como **1ª opción** en Documentos, moviendo la Convención Colectiva Digital al **2º lugar**.
   - Botón configurado en **amarillo piolín institucional** (`bg-yellow-400 hover:bg-yellow-500 text-black font-semibold`) con apertura directa en el visor del navegador (`viewOnline: true`, «Leer en Línea o Descargar (PDF)»).
 - **Deploy:** Commits `bd7e385`, `71b8eb2` y `8113ecc` desplegados en Vercel.
+
+## 📊 Análisis Financiero CANTV al 31/12/2025 (23/11/2026)
+- **Motivo:** Inclusión del informe oficial de análisis financiero de CANTV al 31/12/2025 en el apartado de Documentos (`/construccion`).
+- **Implementación:**
+  - Archivo PDF en `public/analisis-financiero-cantv-31-12-2025.pdf` (y original `analisis financiero Cantv al 31_12_2025.pdf`).
+  - Posicionado como **última opción** en el listado de Documentos.
+  - Botón configurado con estilo amarillo de la app (`bg-yellow-400 hover:bg-yellow-500 text-black font-semibold`) y modo lectura/descarga (`viewOnline: true`).
+

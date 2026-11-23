@@ -42,6 +42,13 @@ const documents = [
     description: "Convención colectiva de trabajo entre la Federación de Trabajadores de Telecomunicaciones de Venezuela y CANTV.",
     href: "https://pub-191743e1ba734c8eaa9ae902e6a12737.r2.dev/Cc.pdf",
   },
+  {
+    title: "Análisis Financiero CANTV al 31/12/2025",
+    fileName: "analisis financiero Cantv al 31_12_2025.pdf",
+    description: "Informe de análisis financiero de la Compañía Anónima Nacional Teléfonos de Venezuela (CANTV) al 31 de diciembre de 2025.",
+    href: "/analisis-financiero-cantv-31-12-2025.pdf",
+    viewOnline: true,
+  },
 ];
 
 export default function DocumentosPage() {

@@ -65,6 +65,22 @@ components/
 
 ---
 
+### Sesión: 23/11/2026
+
+#### 📊 Inclusión del Análisis Financiero CANTV al 31/12/2025 en Documentos
+- **Motivo:** El usuario suministró el documento PDF `analisis financiero Cantv al 31_12_2025.pdf` en `public/` y solicitó incluirlo en la última posición del apartado de Documentos (`/construccion`) con opción para leer en línea y descargar.
+- **Implementación técnica:**
+  - Se generó una copia segura para URL web `public/analisis-financiero-cantv-31-12-2025.pdf` manteniendo el archivo original.
+  - Se añadió el documento en la última posición del array `documents` en `app/construccion/page.tsx` con flag `viewOnline: true`.
+  - Utiliza el botón amarillo de la app («Leer en Línea o Descargar (PDF)») abriendo en visor nativo de navegador con opción a descarga.
+- **Archivos afectados:**
+  - `public/analisis-financiero-cantv-31-12-2025.pdf` (creado para URL web segura)
+  - `public/analisis financiero Cantv al 31_12_2025.pdf` (documento original suministrado)
+  - `app/construccion/page.tsx` (modificado)
+  - `progreso.md` (actualizado)
+
+---
+
 ### Sesión: 18/11/2026
 
 #### 📑 Inclusión del Reglamento de la Ley de Personas Adultas Mayores y Reordenamiento en Documentos
