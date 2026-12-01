@@ -24,10 +24,10 @@ export default function NominaPage() {
           <div className="flex flex-col gap-8">
             <div className="bg-card p-4 sm:p-6 rounded-lg shadow-md flex justify-center">
               <Image
-                src="/12moderno.webp"
+                src="/diciembre26.webp"
                 alt="Cronograma de pago CANTV - Diciembre 2026"
-                width={800}
-                height={618}
+                width={1080}
+                height={1080}
                 priority
                 className="rounded-md object-contain w-full h-auto max-w-[800px]"
               />
