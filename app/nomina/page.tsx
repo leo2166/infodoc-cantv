@@ -19,25 +19,25 @@ export default function NominaPage() {
             </Link>
           </div>
           <h1 className="text-3xl sm:text-4xl font-heading font-bold text-foreground mb-8 text-center">
-            Nómina Cantv 2026
+            Nómina Cantv 2026 - 2027
           </h1>
           <div className="flex flex-col gap-8">
-            <div className="bg-card p-4 sm:p-6 rounded-lg shadow-md flex justify-center">
-              <Image
-                src="/11moderno2.webp"
-                alt="Cronograma de pago CANTV - Noviembre 2026"
-                width={1254}
-                height={1254}
-                priority
-                className="rounded-md object-contain w-full h-auto max-w-[800px]"
-              />
-            </div>
             <div className="bg-card p-4 sm:p-6 rounded-lg shadow-md flex justify-center">
               <Image
                 src="/12moderno.webp"
                 alt="Cronograma de pago CANTV - Diciembre 2026"
                 width={800}
                 height={618}
+                priority
+                className="rounded-md object-contain w-full h-auto max-w-[800px]"
+              />
+            </div>
+            <div className="bg-card p-4 sm:p-6 rounded-lg shadow-md flex justify-center">
+              <Image
+                src="/enero27.webp"
+                alt="Cronograma de pago CANTV - Enero 2027"
+                width={1080}
+                height={1080}
                 className="rounded-md object-contain w-full h-auto max-w-[800px]"
               />
             </div>

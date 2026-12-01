@@ -65,6 +65,25 @@ components/
 
 ---
 
+### Sesión: 01/12/2026
+
+#### 📅 Actualización de Cronogramas de Nómina: Eliminación de Noviembre e Inclusión de Enero 2027
+- **Motivo:** Solicitud del usuario para retirar el cronograma de pagos de noviembre 2026 en `/nomina` y agregar el cronograma de enero 2027 (`enero27.png`) inmediatamente después de diciembre 2026.
+- **Implementación técnica:**
+  - Se convirtió `public/enero27.png` (1080x1080 px, 88.6 KB) a formato WebP optimizado (`public/enero27.webp`, 58.3 KB).
+  - En `app/nomina/page.tsx`:
+    - Se eliminó la tarjeta correspondiente a Noviembre 2026 (`/11moderno2.webp`).
+    - Se dejó Diciembre 2026 (`/12moderno.webp`) como primera imagen con `priority`.
+    - Se agregó Enero 2027 (`/enero27.webp`, 1080x1080 px) debajo de Diciembre 2026.
+    - Se actualizó el título principal a «Nómina Cantv 2026 - 2027».
+- **Archivos afectados:**
+  - `public/enero27.webp` (creado)
+  - `public/enero27.png` (suministrado por el usuario)
+  - `app/nomina/page.tsx` (modificado)
+  - `progreso.md` (actualizado)
+
+---
+
 ### Sesión: 23/11/2026
 
 #### 📊 Inclusión del Análisis Financiero CANTV al 31/12/2025 en Documentos
