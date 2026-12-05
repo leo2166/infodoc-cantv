@@ -65,6 +65,21 @@ components/
 
 ---
 
+### Sesión: 05/12/2026
+
+#### 📅 Actualización de Cronograma de Nómina Diciembre 2026 (CANTV_Cronograma_122026)
+- **Motivo:** El usuario suministró la versión actualizada del cronograma de pagos de diciembre 2026 (`public/CANTV_Cronograma_122026.png`) para sustituir al anterior (`diciembre26.webp`).
+- **Implementación técnica:**
+  - Se convirtió `public/CANTV_Cronograma_122026.png` (2080x1800 px, 239.4 KB) a formato WebP optimizado (`public/CANTV_Cronograma_122026.webp`).
+  - Se actualizó `app/nomina/page.tsx` para referenciar `/CANTV_Cronograma_122026.webp` con sus dimensiones reales (`width={2080}`, `height={1800}`, `priority`), manteniendo Enero 2027 (`/enero27.webp`) en segundo lugar.
+- **Archivos afectados:**
+  - `public/CANTV_Cronograma_122026.webp` (creado)
+  - `public/CANTV_Cronograma_122026.png` (suministrado por el usuario)
+  - `app/nomina/page.tsx` (modificado)
+  - `progreso.md` (actualizado)
+
+---
+
 ### Sesión: 01/12/2026
 
 #### 📅 Actualización de Cronogramas de Nómina: Eliminación de Noviembre, Nueva Versión Diciembre 2026 e Inclusión de Enero 2027
