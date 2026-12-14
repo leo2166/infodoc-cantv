@@ -65,6 +65,23 @@ components/
 
 ---
 
+### Sesión: 14/12/2026
+
+#### 📅 Actualización de Cronograma Enero 2027 e Inclusión de Calendario de Feriados Bancarios 2027
+- **Motivo:** Solicitud del usuario para sustituir el cronograma de pagos de enero 2027 actual (`/enero27.webp`) por `public/ENE2027.webp`, e incluir debajo de la distribución de la nómina el archivo `public/Calendario de Feriados Bancarios Venezuela 2027_page-0001.jpg` convertido a WebP.
+- **Implementación técnica:**
+  - Se verificaron las dimensiones de `public/ENE2027.webp` (2080x2028 px) y se actualizó `app/nomina/page.tsx` para reemplazar `/enero27.webp` por `/ENE2027.webp`.
+  - Se convirtió `public/Calendario de Feriados Bancarios Venezuela 2027_page-0001.jpg` (1240x1754 px) a formato WebP optimizado (`public/calendario-feriados-bancarios-2027.webp`, ~178.8 KB).
+  - Se agregó en `app/nomina/page.tsx` la sección «Calendario de Feriados Bancarios Venezuela 2027» debajo de «Distribución de la Nómina Actual».
+  - Compilación verificada con éxito (`npm run build`).
+- **Archivos afectados:**
+  - `public/ENE2027.webp` (suministrado por el usuario)
+  - `public/calendario-feriados-bancarios-2027.webp` (creado a partir de `Calendario de Feriados Bancarios Venezuela 2027_page-0001.jpg`)
+  - `app/nomina/page.tsx` (modificado)
+  - `progreso.md` (actualizado)
+
+---
+
 ### Sesión: 05/12/2026
 
 #### 📅 Actualización de Cronograma de Nómina Diciembre 2026 (CANTV_Cronograma_122026)

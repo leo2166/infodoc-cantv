@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoDoc CANTV - Mockup Profesional (Propuesta de Rediseño)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cantv: {
+              blue: '#1E70D8',
+              'blue-dark': '#1351A3',
+              'blue-light': '#EBF3FD',
+              gold: '#F2B71F',
+              'gold-light': '#FCE8A0',
+            },
+            slate: {
+              50: '#F8FAFC',
+              100: '#F1F5F9',
+              200: '#E2E8F0',
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+              600: '#475569',
+              700: '#334155',
+              800: '#1E293B',
+              900: '#0F172A',
+              950: '#020617',
+            }
+          },
+          fontFamily: {
+            heading: ['Montserrat Alternates', 'sans-serif'],
+            body: ['Open Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 2px 12px -2px rgba(0,0,0,0.06), 0 1px 4px -1px rgba(0,0,0,0.04)',
+            'card-hover': '0 8px 24px -4px rgba(0,0,0,0.1), 0 4px 12px -2px rgba(0,0,0,0.06)',
+            'btn-primary': '0 2px 8px -2px rgba(30,112,216,0.3), 0 1px 4px -1px rgba(30,112,216,0.2)',
+          },
+          animation: {
+            'ticker': 'ticker 38s linear infinite',
+          },
+          keyframes: {
+            ticker: {
+              '0%': { transform: 'translateX(100%)' },
+              '100%': { transform: 'translateX(-100%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Open Sans', sans-serif; }
+    .font-heading { font-family: 'Montserrat Alternates', sans-serif; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-ticker { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+  
+  <!-- ==================== HEADER / NAVIGATION ==================== -->
+  <header class="sticky top-0 z-50 w-full border-b border-slate-200/60 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80 shadow-card">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 max-w-screen-2xl mx-auto items-center justify-between">
+        <!-- Logo -->
+        <a href="/" class="flex items-center space-x-3" aria-label="InfoDoc - Inicio">
+          <div class="w-10 h-10 bg-cantv-blue rounded-xl flex items-center justify-center shadow-card">
+            <span class="text-white font-heading font-black text-xl">ID</span>
+          </div>
+          <span class="font-heading font-black text-xl text-slate-900">InfoDoc</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Navegación principal">
+          <a href="/" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-cantv-blue transition-colors rounded-lg hover:bg-slate-100">Inicio</a>
+          <a href="/construccion" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-cantv-blue transition-colors rounded-lg hover:bg-slate-100">Documentos</a>
+          <a href="/enlaces-interes" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-cantv-blue transition-colors rounded-lg hover:bg-slate-100">Enlaces de Interés</a>
+          <a href="/farmacias" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-cantv-blue transition-colors rounded-lg hover:bg-slate-100">Farmacias</a>
+          <a href="/convertir-jpg-pdf" class="px-3 py-2 text-sm font-medium text-slate-700 hover:text-cantv-blue transition-colors rounded-lg hover:bg-slate-100">Herramientas</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center space-x-2">
+          <!-- Accessibility -->
+          <button class="p-2 rounded-lg text-slate-600 hover:text-cantv-blue hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-cantv-blue focus:ring-offset-2" aria-label="Opciones de accesibilidad" title="Accesibilidad">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </button>
+          
+          <!-- Theme Toggle -->
+          <button class="p-2 rounded-lg text-slate-600 hover:text-cantv-blue hover:bg-slate-100 transition-colors focus:outline-none focus:ring-2 focus:ring-cantv-blue focus:ring-offset-2" aria-label="Cambiar tema" title="Tema">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button class="md:hidden p-2 rounded-lg bg-cantv-blue text-white hover:bg-cantv-blue-dark transition-colors focus:outline-none focus:ring-2 focus:ring-cantv-blue focus:ring-offset-2" aria-label="Abrir menú" aria-expanded="false">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- ==================== NEWS TICKER ==================== -->
+    <div class="bg-cantv-blue/95 overflow-hidden" aria-live="polite" aria-label="Noticias importantes">
+      <div class="animate-ticker whitespace-nowrap px-4 py-3" style="animation-duration: 38s;">
+        <span class="inline-flex items-center space-x-3 text-white font-body font-medium text-sm" style="white-space: nowrap;">
+          <span class="flex-shrink-0 text-lg">📢</span>
+          <span>IMPORTANTE: Fe de Vida 2026 - Presentación obligatoria del 15 enero al 28 febrero. Evite suspensión de pensión.</span>
+          <span class="flex-shrink-0 text-lg">📢</span>
+          <span>Nómina Noviembre 2026 ya disponible para consulta en la sección correspondiente.</span>
+          <span class="flex-shrink-0 text-lg">📢</span>
+          <span>Nuevas farmacias afiliadas en Maracaibo y San Francisco. Consulte el directorio actualizado.</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative bg-white py-12 sm:py-16 lg:py-20 overflow-hidden" aria-labelledby="hero-title">
+      <!-- Background decorative elements -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-cantv-blue/5 blur-3xl" aria-hidden="true"></div>
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full h-64 bg-gradient-to-t from-slate-50 to-transparent" aria-hidden="true"></div>
+      </div>
+
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-6xl mx-auto">
+          <!-- Badge -->
+          <div class="inline-flex items-center space-x-2 px-4 py-1.5 bg-cantv-blue/10 rounded-full mb-6 max-w-fit" role="status">
+            <span class="text-cantv-blue font-body font-semibold text-sm">Portal Oficial Jubilados CANTV</span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left: Content -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+              <h1 id="hero-title" class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-tight tracking-tight mb-4">
+                Bienvenido a <span class="text-cantv-blue">InfoDoc</span>
+              </h1>
+              <p class="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-3 font-body leading-relaxed">
+                Toda la información de interés al alcance de los jubilados de CANTV
+              </p>
+              <p class="text-sm text-cantv-blue font-medium italic font-body mb-8">Asociados Jubilados CANTV</p>
+
+              <!-- CTA Buttons -->
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <a href="/informacion" class="w-full sm:w-auto px-8 py-3.5 bg-cantv-blue text-white font-body font-semibold text-base rounded-xl shadow-btn-primary hover:bg-cantv-blue-dark transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cantv-blue focus:ring-offset-2 inline-flex items-center justify-center space-x-2">
+                  <span>Explorar Servicios</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="/nomina" class="w-full sm:w-auto px-8 py-3.5 border-2 border-cantv-blue text-cantv-blue font-body font-semibold text-base rounded-xl hover:bg-cantv-blue/5 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cantv-blue focus:ring-offset-2 inline-flex items-center justify-center space-x-2">
+                  <span>Ver Nómina 2026</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right: Visual -->
+            <div class="lg:col-span-5 hidden lg:block">
+              <div class="relative aspect-square max-w-md mx-auto">
+                <div class="absolute inset-0 bg-gradient-to-br from-cantv-blue/10 via-transparent to-cantv-gold/10 rounded-3xl" aria-hidden="true"></div>
+                <div class="absolute top-6 left-6 w-40 h-40 rounded-2xl bg-cantv-blue/10 flex items-center justify-center" aria-hidden="true">
+                  <span class="text-6xl text-cantv-blue/30">📋</span>
+                </div>
+                <div class="absolute bottom-6 right-6 w-28 h-28 rounded-2xl bg-cantv-gold/20 flex items-center justify-center" aria-hidden="true">
+                  <span class="text-4xl text-cantv-gold/40">🏥</span>
+                </div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-2xl bg-white/80 backdrop-blur-sm flex items-center justify-center shadow-card border border-slate-200/50" aria-hidden="true">
+                  <span class="text-4xl">🤖</span>
+                </div>
+                <div class="relative z-10 h-full flex items-center justify-center">
+                  <div class="text-center p-8">
+                    <p class="text-slate-500 text-sm font-body">Ilustración representativa</p>
+                    <p class="text-slate-400 text-xs font-body mt-1">Servicios • Salud • IA</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== QUICK ACCESS CARDS ==================== -->
+    <section class="py-12 sm:py-16 bg-slate-50 border-y border-slate-200/50" aria-labelledby="quick-title">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          <header class="text-center mb-10">
+            <h2 id="quick-title" class="font-heading font-bold text-2xl sm:text-3xl text-slate-900 mb-2">Accesos Rápidos</h2>
+            <p class="text-slate-600 font-body">Los servicios más consultados por nuestros usuarios</p>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" role="list">
+            <!-- Card 1: Emergencias -->
+            <article class="group bg-white rounded-2xl p-5 border border-slate-200/50 hover:border-red-300 hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-red-400 focus-within:ring-offset-2" role="listitem">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-red-100 flex items-center justify-center group-hover:bg-red-500 group-hover:text-white transition-colors">
+                  <span class="text-2xl">🚨</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-heading font-semibold text-slate-900 truncate">Emergencias Médicas</h3>
+                  <p class="text-sm text-slate-500 font-body">Contacto rápido 24/7</p>
+                </div>
+              </div>
+              <a href="/emergencias" class="mt-4 inline-flex items-center space-x-1 text-red-600 font-body font-semibold text-sm hover:text-red-700 group-hover:translate-x-1 transition-transform">
+                <span>Ver contactos</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </article>
+
+            <!-- Card 2: Nómina -->
+            <article class="group bg-white rounded-2xl p-5 border border-slate-200/50 hover:border-cantv-blue hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-cantv-blue focus-within:ring-offset-2" role="listitem">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-cantv-blue/10 flex items-center justify-center group-hover:bg-cantv-blue group-hover:text-white transition-colors">
+                  <span class="text-2xl text-cantv-blue group-hover:text-white">📅</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-heading font-semibold text-slate-900 truncate">Nómina Cantv 2026</h3>
+                  <p class="text-sm text-slate-500 font-body">Cronograma de pagos</p>
+                </div>
+              </div>
+              <a href="/nomina" class="mt-4 inline-flex items-center space-x-1 text-cantv-blue font-body font-semibold text-sm hover:text-cantv-blue-dark group-hover:translate-x-1 transition-transform">
+                <span>Ver calendario</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </article>
+
+            <!-- Card 3: Servicios Funerarios -->
+            <article class="group bg-white rounded-2xl p-5 border border-slate-200/50 hover:border-slate-400 hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-slate-400 focus-within:ring-offset-2" role="listitem">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center group-hover:bg-slate-500 group-hover:text-white transition-colors">
+                  <span class="text-2xl">⚰️</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-heading font-semibold text-slate-900 truncate">Servicios Funerarios</h3>
+                  <p class="text-sm text-slate-500 font-body">El Rosal - Información</p>
+                </div>
+              </div>
+              <a href="/servicios-funerarios" class="mt-4 inline-flex items-center space-x-1 text-slate-600 font-body font-semibold text-sm hover:text-slate-700 group-hover:translate-x-1 transition-transform">
+                <span>Ver detalles</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </article>
+
+            <!-- Card 4: Farmacias -->
+            <article class="group bg-white rounded-2xl p-5 border border-slate-200/50 hover:border-green-300 hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-green-400 focus-within:ring-offset-2" role="listitem">
+              <div class="flex items-center space-x-4">
+                <div class="flex-shrink-0 w-14 h-14 rounded-xl bg-green-100 flex items-center justify-center group-hover:bg-green-500 group-hover:text-white transition-colors">
+                  <span class="text-2xl">💊</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-heading font-semibold text-slate-900 truncate">Farmacias Locales</h3>
+                  <p class="text-sm text-slate-500 font-body">32+ farmacias afiliadas</p>
+                </div>
+              </div>
+              <a href="/farmacias" class="mt-4 inline-flex items-center space-x-1 text-green-600 font-body font-semibold text-sm hover:text-green-700 group-hover:translate-x-1 transition-transform">
+                <span>Buscar farmacia</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES GRID ==================== -->
+    <section class="py-16 sm:py-20 bg-white" aria-labelledby="services-title">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+          <header class="text-center mb-14">
+            <h2 id="services-title" class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 mb-4">Nuestros Servicios</h2>
+            <p class="text-lg text-slate-600 font-body max-w-2xl mx-auto">Información oficial actualizada para tu bienestar y tranquilidad</p>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" role="list">
+            <article class="group bg-slate-50 rounded-2xl p-7 border border-slate-200/50 hover:border-cantv-blue/30 hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-cantv-blue focus-within:ring-offset-2" role="listitem">
+              <div class="w-14 h-14 rounded-xl bg-cantv-blue/10 flex items-center justify-center mb-5 group-hover:bg-cantv-blue group-hover:text-white transition-colors">
+                <span class="text-3xl text-cantv-blue group-hover:text-white">👥</span>
+              </div>
+              <h3 class="font-heading font-semibold text-xl text-slate-900 mb-3">Atención Personalizada</h3>
+              <p class="text-slate-600 font-body leading-relaxed">Para ampliar cualquier información, comunícate con tu AJUPTEL LOCAL o Gestión Humana.</p>
+            </article>
+
+            <article class="group bg-slate-50 rounded-2xl p-7 border border-slate-200/50 hover:border-cantv-blue/30 hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-cantv-blue focus-within:ring-offset-2" role="listitem">
+              <div class="w-14 h-14 rounded-xl bg-cantv-blue/10 flex items-center justify-center mb-5 group-hover:bg-cantv-blue group-hover:text-white transition-colors">
+                <span class="text-3xl text-cantv-blue group-hover:text-white">🛡️</span>
+              </div>
+              <h3 class="font-heading font-semibold text-xl text-slate-900 mb-3">Información Confiable</h3>
+              <p class="text-slate-600 font-body leading-relaxed">Datos oficiales de CANTV, estáticos y actualizados ante cada cambio normativo.</p>
+            </article>
+
+            <article class="group bg-slate-50 rounded-2xl p-7 border border-slate-200/50 hover:border-cantv-gold/30 hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-cantv-gold focus-within:ring-offset-2" role="listitem">
+              <div class="w-14 h-14 rounded-xl bg-cantv-gold/10 flex items-center justify-center mb-5 group-hover:bg-cantv-gold group-hover:text-white transition-colors">
+                <span class="text-3xl text-cantv-gold group-hover:text-white">🕐</span>
+              </div>
+              <h3 class="font-heading font-semibold text-xl text-slate-900 mb-3">Disponible 24/7</h3>
+              <p class="text-slate-600 font-body leading-relaxed">Accede a la información cuando la necesites, desde cualquier dispositivo.</p>
+            </article>
+
+            <article class="group bg-slate-50 rounded-2xl p-7 border border-slate-200/50 hover:border-cantv-gold/30 hover:shadow-card-hover transition-all duration-300 focus-within:ring-2 focus-within:ring-cantv-gold focus-within:ring-offset-2" role="listitem">
+              <div class="w-14 h-14 rounded-xl bg-cantv-gold/10 flex items-center justify-center mb-5 group-hover:bg-cantv-gold group-hover:text-white transition-colors">
+                <span class="text-3xl text-cantv-gold group-hover:text-white">🤖</span>
+              </div>
+              <h3 class="font-heading font-semibold text-xl text-slate-900 mb-3">Asistente IA</h3>
+              <p class="text-slate-600 font-body leading-relaxed">Chatbot inteligente con 7 capas de respaldo para responder tus dudas al instante.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section class="py-16 sm:py-20 bg-slate-50 border-y border-slate-200/50" aria-labelledby="contact-title">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center mb-12">
+          <h2 id="contact-title" class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 mb-4">¿Necesitas Ayuda Adicional?</h2>
+          <p class="text-lg text-slate-600 font-body">Estamos aquí para asistirte en lo que necesites</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+          <article class="bg-white rounded-2xl p-7 border border-slate-200/50 shadow-card hover:shadow-card-hover transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-cantv-blue/10 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl text-cantv-blue">📞</span>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-900 mb-2">Teléfono</h3>
+            <p class="text-slate-600 font-body">0261-XXXXXXX</p>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 border border-slate-200/50 shadow-card hover:shadow-card-hover transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-cantv-blue/10 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl text-cantv-blue">✉️</span>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-900 mb-2">Email</h3>
+            <a href="mailto:jubilados@cantv.com.ve" class="text-slate-600 font-body hover:text-cantv-blue transition-colors">jubilados@cantv.com.ve</a>
+          </article>
+
+          <article class="bg-white rounded-2xl p-7 border border-slate-200/50 shadow-card hover:shadow-card-hover transition-shadow">
+            <div class="w-12 h-12 rounded-xl bg-cantv-gold/10 flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl text-cantv-gold">📍</span>
+            </div>
+            <h3 class="font-heading font-semibold text-lg text-slate-900 mb-2">Oficinas</h3>
+            <p class="text-slate-600 font-body">Maracaibo, Venezuela</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHATSAPP FLOAT (Subtle) ==================== -->
+    <div class="fixed bottom-6 right-6 z-40 md:hidden" aria-label="Contacto WhatsApp">
+      <button class="flex items-center space-x-2 group">
+        <div class="w-14 h-14 rounded-full bg-green-500 flex items-center justify-center shadow-lg shadow-green-500/30 hover:shadow-green-500/40 transition-shadow animate-pulse">
+          <span class="text-2xl">💬</span>
+        </div>
+        <div class="bg-slate-900/90 text-white px-3 py-2 rounded-full text-xs font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          Escríbenos por WhatsApp
+        </div>
+      </button>
+    </div>
+
+    <div class="hidden md:fixed bottom-6 right-6 z-40" aria-label="Contacto WhatsApp">
+      <button class="flex items-center space-x-3 group bg-white rounded-2xl px-4 py-3 shadow-lg shadow-slate-900/10 border border-slate-200/50 hover:shadow-xl hover:border-cantv-blue/30 transition-all duration-300">
+        <div class="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+          <span class="text-xl">💬</span>
+        </div>
+        <div class="hidden sm:block text-left">
+          <p class="font-heading font-semibold text-slate-900 text-sm">WhatsApp</p>
+          <p class="font-body text-xs text-slate-500">Envía "hola" al 0412-1024405</p>
+        </div>
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800" role="contentinfo">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+          <!-- Brand Column -->
+          <div class="lg:col-span-1">
+            <a href="/" class="flex items-center space-x-3 mb-6" aria-label="InfoDoc - Inicio">
+              <div class="w-10 h-10 bg-cantv-blue rounded-xl flex items-center justify-center">
+                <span class="text-white font-heading font-black text-xl">ID</span>
+              </div>
+              <span class="font-heading font-black text-xl text-white">InfoDoc</span>
+            </a>
+            <p class="text-slate-400 font-body text-sm leading-relaxed mb-4">Portal de información para jubilados de CANTV. Toda la información de interés al alcance.</p>
+            <p class="text-slate-500 font-body text-xs">Desarrollado por <strong>Ing. Lucidio Fuenmayor</strong> con la asistencia de <strong>IA Gemini CLI</strong>.</p>
+            <p class="text-slate-500 font-body text-xs mt-1">Licencia de Uso Libre.</p>
+          </div>
+
+          <!-- Navigation Column -->
+          <nav aria-label="Navegación del pie de página">
+            <h3 class="font-heading font-semibold text-white text-sm uppercase tracking-wider mb-4">Navegación</h3>
+            <ul class="space-y-3 font-body text-sm">
+              <li><a href="/" class="text-slate-400 hover:text-white transition-colors">Inicio</a></li>
+              <li><a href="/construccion" class="text-slate-400 hover:text-white transition-colors">Documentos</a></li>
+              <li><a href="/enlaces-interes" class="text-slate-400 hover:text-white transition-colors">Enlaces de Interés</a></li>
+              <li><a href="/farmacias" class="text-slate-400 hover:text-white transition-colors">Farmacias Locales</a></li>
+              <li><a href="/convertir-jpg-pdf" class="text-slate-400 hover:text-white transition-colors">Herramientas</a></li>
+            </ul>
+          </nav>
+
+          <!-- Services Column -->
+          <nav aria-label="Servicios del pie de página">
+            <h3 class="font-heading font-semibold text-white text-sm uppercase tracking-wider mb-4">Servicios</h3>
+            <ul class="space-y-3 font-body text-sm">
+              <li><a href="/nomina" class="text-slate-400 hover:text-white transition-colors">Nómina 2026</a></li>
+              <li><a href="/emergencias" class="text-slate-400 hover:text-white transition-colors">Emergencias Médicas</a></li>
+              <li><a href="/informacion/salud/reembolsos" class="text-slate-400 hover:text-white transition-colors">Reembolsos Salud</a></li>
+              <li><a href="/informacion/salud/citas-medicas" class="text-slate-400 hover:text-white transition-colors">Citas Médicas</a></li>
+              <li><a href="/servicios-funerarios" class="text-slate-400 hover:text-white transition-colors">Servicios Funerarios</a></li>
+            </ul>
+          </nav>
+
+          <!-- Contact Column -->
+          <div>
+            <h3 class="font-heading font-semibold text-white text-sm uppercase tracking-wider mb-4">Contacto</h3>
+            <address class="font-body text-sm text-slate-400 not-italic space-y-3">
+              <p>📞 0261-XXXXXXX</p>
+              <p>✉️ <a href="mailto:jubilados@cantv.com.ve" class="hover:text-white transition-colors">jubilados@cantv.com.ve</a></p>
+              <p>📍 Maracaibo, Venezuela</p>
+              <p>💬 <a href="https://wa.me/584121024405" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">WhatsApp: 0412-1024405</a></p>
+            </address>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p class="text-slate-500 font-body text-sm text-center md:text-left">© 2025 InfoDoc. Toda la información de interés al alcance.</p>
+          <div class="flex items-center space-x-6 font-body text-xs text-slate-500">
+            <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+            <a href="#" class="hover:text-white transition-colors">Términos</a>
+            <a href="#" class="hover:text-white transition-colors">Accesibilidad</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROPOSAL NOTES ==================== -->
+  <div class="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:bottom-4 md:top-auto md:w-96 bg-white border border-slate-200 rounded-xl shadow-xl p-4 z-50 max-h-80 overflow-y-auto" style="max-width: 380px;">
+    <div class="flex items-start justify-between mb-3">
+      <h3 class="font-heading font-bold text-slate-900 text-sm">🎯 Propuesta de Rediseño</h3>
+      <button onclick="this.parentElement.parentElement.style.display='none'" class="text-slate-400 hover:text-slate-600 text-xl leading-none p-1">×</button>
+    </div>
+    <div class="space-y-3 text-xs text-slate-600 font-body leading-relaxed">
+      <p><strong>Cambios clave visualizados:</strong></p>
+      <ul class="list-disc list-inside space-y-1 ml-2">
+        <li>Colores de marca CANTV (#1E70D8 + #F2B71F)</li>
+        <li>Tipografía: Montserrat Alternates (headings) + Open Sans (body)</li>
+        <li>Hero simplificado con 1 CTA principal claro</li>
+        <li>Cards de acceso rápido con iconos y colores semánticos</li>
+        <li>Grid de servicios consistente (4 cards iguales)</li>
+        <li>Footer organizado en 4 columnas</li>
+        <li>News ticker integrado en azul corporativo</li>
+        <li>WhatsApp float sutil (no tapa contenido)</li>
+        <li>Sombras, bordes y espaciado sistematizados</li>
+        <li>Estados hover/focus/activos en todos los interactivos</li>
+      </ul>
+      <p class="pt-2 border-t border-slate-100 text-slate-500"><em>Este es un mockup visual. No modifica tu código real.</em></p>
+    </div>
+  </div>
+
+  <script>
+    // Pause ticker on hover
+    const ticker = document.querySelector('.animate-ticker');
+    if (ticker) {
+      ticker.addEventListener('mouseenter', () => ticker.style.animationPlayState = 'paused');
+      ticker.addEventListener('mouseleave', () => ticker.style.animationPlayState = 'running');
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

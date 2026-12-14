@@ -34,10 +34,10 @@ export default function NominaPage() {
             </div>
             <div className="bg-card p-4 sm:p-6 rounded-lg shadow-md flex justify-center">
               <Image
-                src="/enero27.webp"
+                src="/ENE2027.webp"
                 alt="Cronograma de pago CANTV - Enero 2027"
-                width={1080}
-                height={1080}
+                width={2080}
+                height={2028}
                 className="rounded-md object-contain w-full h-auto max-w-[800px]"
               />
             </div>
@@ -52,6 +52,20 @@ export default function NominaPage() {
                   width={800}
                   height={1120}
                   className="rounded-md object-contain"
+                />
+              </div>
+            </div>
+            <div className="bg-card p-4 sm:p-6 rounded-lg shadow-md">
+              <h2 className="text-2xl font-heading font-semibold text-foreground mb-4 text-center">
+                Calendario de Feriados Bancarios Venezuela 2027
+              </h2>
+              <div className="flex justify-center">
+                <Image
+                  src="/calendario-feriados-bancarios-2027.webp"
+                  alt="Calendario de Feriados Bancarios Venezuela 2027"
+                  width={1240}
+                  height={1754}
+                  className="rounded-md object-contain w-full h-auto max-w-[800px]"
                 />
               </div>
             </div>
