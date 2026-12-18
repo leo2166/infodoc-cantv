@@ -17,6 +17,7 @@ import { HeroMenu } from "@/components/hero-menu";
 import { SidebarPanel } from "@/components/sidebar-panel";
 import { CurrencyCalculator } from "@/components/currency-calculator";
 import { Snowfall } from "@/components/snowfall";
+import { ChristmasAudio } from "@/components/christmas-audio";
 import { isChristmasSeason } from "@/lib/seasonal";
 
 export default function HomePage() {
@@ -71,7 +72,12 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-slate-950 relative overflow-x-hidden">
-      {showSnow && <Snowfall />}
+      {showSnow && (
+        <>
+          <Snowfall />
+          <ChristmasAudio />
+        </>
+      )}
       <Navigation />
 
       <main role="main" className="relative overflow-x-hidden">

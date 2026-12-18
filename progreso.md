@@ -74,11 +74,15 @@ components/
   - Se creó `lib/seasonal.ts` con la función `isChristmasSeason()`, activa durante diciembre y hasta el 6 de enero inclusive (retorna `false` desde el 7 de enero).
   - Se creó `components/snowfall.tsx` usando `<canvas>` ligero (`pointer-events-none`, respetando `prefers-reduced-motion`) y se integró exclusivamente en `app/page.tsx`.
   - Se creó `components/santa-3d.tsx` con entrada 3D, balanceo en reposo e interacción festiva al tocarlo ("¡Jo, jo, jo!"), y se integró en `components/hero-menu.tsx` alternando automáticamente con `Butterfly3D`.
+  - Se creó `components/christmas-audio.tsx` para reproducir `public/christmas-sleigh-santa-claus.mp3` (~9 segundos con desvanecimiento suave y botón flotante de silencio/repetición) únicamente en `app/page.tsx` durante la temporada navideña, activándose también al tocar a Santa 3D.
+  - Se actualizó `public/sw.js` a `infodoc-v6` (y se omitió la caché en `localhost`) para invalidar cachés anteriores de PWA y asegurar la carga inmediata de los cambios.
 - **Archivos afectados:**
   - `public/santa-3d.webp` (creado)
+  - `public/sw.js` (modificado)
   - `lib/seasonal.ts` (creado)
   - `components/snowfall.tsx` (creado)
-  - `components/santa-3d.tsx` (creado)
+  - `components/santa-3d.tsx` (creado y conectado a `santa-cheer`)
+  - `components/christmas-audio.tsx` (creado)
   - `components/hero-menu.tsx` (modificado)
   - `app/page.tsx` (modificado)
   - `progreso.md` (actualizado)

@@ -2,7 +2,7 @@
 // InfoDoc PWA Service Worker — Versión Estable
 // Versión: v4 — Carga rápida optimizada
 // ============================================================
-const CACHE_VERSION = 'infodoc-v5';
+const CACHE_VERSION = 'infodoc-v6';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
 const ALL_CACHES = [STATIC_CACHE, IMAGE_CACHE];
@@ -52,6 +52,11 @@ self.addEventListener('fetch', event => {
 
   // Ignorar esquemas no soportados por Cache API (chrome-extension, etc.)
   if (!url.protocol.startsWith('http')) {
+    return;
+  }
+
+  // En desarrollo local no interceptar con caché para ver cambios al instante
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
     return;
   }
 

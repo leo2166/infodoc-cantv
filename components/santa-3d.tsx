@@ -25,6 +25,7 @@ export function Santa3D() {
   }, []);
 
   const handleInteract = () => {
+    window.dispatchEvent(new CustomEvent('santa-cheer'));
     if (landed && !cheering) {
       setCheering(true);
       setTimeout(() => {
