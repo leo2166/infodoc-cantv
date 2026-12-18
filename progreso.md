@@ -65,6 +65,26 @@ components/
 
 ---
 
+### Sesión: 18/12/2026
+
+#### 🎅 Ambientación Navideña Automática en Inicio (Nieve + Santa 3D hasta el 6 de enero)
+- **Motivo:** Solicitud del usuario para agregar nieve cayendo únicamente en la página de inicio y reemplazar temporalmente la mariposa 3D por un Santa Claus 3D en la misma esquina del menú, con retorno automático a la mariposa el 7 de enero (después del Día de Reyes).
+- **Implementación técnica:**
+  - Se generó una imagen 3D de Santa Claus, se eliminó el fondo con transparencia limpia y se optimizó a WebP (`public/santa-3d.webp`, ~23 KB).
+  - Se creó `lib/seasonal.ts` con la función `isChristmasSeason()`, activa durante diciembre y hasta el 6 de enero inclusive (retorna `false` desde el 7 de enero).
+  - Se creó `components/snowfall.tsx` usando `<canvas>` ligero (`pointer-events-none`, respetando `prefers-reduced-motion`) y se integró exclusivamente en `app/page.tsx`.
+  - Se creó `components/santa-3d.tsx` con entrada 3D, balanceo en reposo e interacción festiva al tocarlo ("¡Jo, jo, jo!"), y se integró en `components/hero-menu.tsx` alternando automáticamente con `Butterfly3D`.
+- **Archivos afectados:**
+  - `public/santa-3d.webp` (creado)
+  - `lib/seasonal.ts` (creado)
+  - `components/snowfall.tsx` (creado)
+  - `components/santa-3d.tsx` (creado)
+  - `components/hero-menu.tsx` (modificado)
+  - `app/page.tsx` (modificado)
+  - `progreso.md` (actualizado)
+
+---
+
 ### Sesión: 14/12/2026
 
 #### 📅 Actualización de Cronograma Enero 2027 e Inclusión de Calendario de Feriados Bancarios 2027

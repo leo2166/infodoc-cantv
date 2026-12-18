@@ -16,8 +16,15 @@ import WhatsAppWidget from "@/components/whatsapp-widget";
 import { HeroMenu } from "@/components/hero-menu";
 import { SidebarPanel } from "@/components/sidebar-panel";
 import { CurrencyCalculator } from "@/components/currency-calculator";
+import { Snowfall } from "@/components/snowfall";
+import { isChristmasSeason } from "@/lib/seasonal";
 
 export default function HomePage() {
+  const [showSnow, setShowSnow] = useState(false);
+
+  useEffect(() => {
+    setShowSnow(isChristmasSeason());
+  }, []);
 
 
   const quickLinks = [
@@ -64,6 +71,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-slate-950 relative overflow-x-hidden">
+      {showSnow && <Snowfall />}
       <Navigation />
 
       <main role="main" className="relative overflow-x-hidden">

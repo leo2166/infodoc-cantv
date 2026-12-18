@@ -1,10 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Users, Sparkles, Newspaper, AlertTriangle } from 'lucide-react';
 import { EmergencyGuideModal } from '@/components/emergency-guide-modal';
 import { Butterfly3D } from '@/components/butterfly-3d';
+import { Santa3D } from '@/components/santa-3d';
+import { isChristmasSeason } from '@/lib/seasonal';
 
 interface MenuItem {
   label: string;
@@ -75,10 +77,18 @@ const MENU_ITEMS: MenuItem[] = [
 ] as const;
 
 export function HeroMenu() {
+  const [mounted, setMounted] = useState(false);
+  const [christmasMode, setChristmasMode] = useState(false);
+
+  useEffect(() => {
+    setChristmasMode(isChristmasSeason());
+    setMounted(true);
+  }, []);
+
   return (
         <div className="relative w-full max-w-[300px] sm:max-w-[380px]">
-          {/* 🦋 Mariposa 3D animada posada sobre el contenedor */}
-          <Butterfly3D />
+          {/* 🎅 Santa 3D en temporada navideña (hasta el 6 de enero) o 🦋 Mariposa 3D desde el 7 de enero */}
+          {mounted && (christmasMode ? <Santa3D /> : <Butterfly3D />)}
 
           <div className="w-full aspect-square bg-white dark:bg-slate-900 rounded-[28px] sm:rounded-[32px] p-2 sm:p-2.5 border border-slate-200/60 dark:border-slate-800/80 shadow-[0_20px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.4)] transition-all duration-500 hover:-translate-y-2.5 hover:shadow-[0_35px_80px_rgba(0,0,0,0.16)] dark:hover:shadow-[0_35px_80px_rgba(0,0,0,0.55)] ease-out">
             <div className="grid grid-cols-2 gap-2.5 h-full w-full">
