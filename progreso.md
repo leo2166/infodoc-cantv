@@ -65,6 +65,21 @@ components/
 
 ---
 
+### Sesión: 22/12/2026
+
+#### 📅 Actualización de Cronograma de Nómina Diciembre 2026 (Versión actualizada)
+- **Motivo:** El usuario ingresó una versión actualizada del cronograma de pagos de diciembre 2026 (`public/CANTV_Cronograma_Diciembre_2026 (1).webp`, 2080x1800 px) para reemplazar al anterior (`/CANTV_Cronograma_122026.webp`) en `/nomina`.
+- **Implementación técnica:**
+  - Se creó una copia con nombre web seguro `public/CANTV_Cronograma_Diciembre_2026.webp` (137.6 KB) preservando el archivo original.
+  - Se actualizó `app/nomina/page.tsx` para referenciar `/CANTV_Cronograma_Diciembre_2026.webp` (`width={2080}`, `height={1800}`, `priority`), manteniendo Enero 2027 (`/ENE2027.webp`) y los demás apartados intactos.
+- **Archivos afectados:**
+  - `public/CANTV_Cronograma_Diciembre_2026.webp` (creado para URL web segura)
+  - `public/CANTV_Cronograma_Diciembre_2026 (1).webp` (suministrado por el usuario)
+  - `app/nomina/page.tsx` (modificado)
+  - `progreso.md` (actualizado)
+
+---
+
 ### Sesión: 18/12/2026
 
 #### 🎅 Ambientación Navideña Automática en Inicio (Nieve + Santa 3D hasta el 6 de enero)
